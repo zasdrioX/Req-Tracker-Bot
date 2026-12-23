@@ -2,6 +2,14 @@ import asyncio
 import logging
 import os
 import time
+
+# Python 3.14+ no longer auto-creates a main-thread event loop on get_event_loop(),
+# which Pyrogram 2.x expects at import time.
+try:
+    asyncio.get_event_loop()
+except RuntimeError:
+    asyncio.set_event_loop(asyncio.new_event_loop())
+
 from pyrogram import Client, idle
 from pyrogram.types import BotCommand, BotCommandScopeDefault
 from bot.config import load_settings
@@ -148,4 +156,4 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.get_event_loop().run_until_complete(main())
