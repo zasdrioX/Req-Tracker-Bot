@@ -166,11 +166,12 @@ def load_settings():
 
 
 def save_settings(data):
-    """Persist settings to Redis (if configured) and best-effort to local settings.json."""
+    """Persist settings to Redis when configured, else fall back to local settings.json."""
     client = get_redis_client()
     if client is not None:
         try:
             client.set(REDIS_SETTINGS_KEY, json.dumps(data))
+            return
         except Exception as exc:
             logger.error("Failed to save settings to Redis: %s", exc)
 
